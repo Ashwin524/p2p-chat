@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2P Chat - Room</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body style="background: var(--gray-50);">
+  <div class="chat-container">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <h1 class="chat-title">Private Room</h1>
+        <div id="statusBadge" class="chat-status status-empty">
+          <span class="chat-status-indicator"></span>
+          <span id="statusText">Initializing...</span>
+        </div>
+      </div>
+      <button class="btn btn-secondary" onclick="goBackToDashboard()">Back to Dashboard</button>
+    </div>
+
+    <!-- Messages Area -->
+    <div id="messagesContainer" class="chat-messages"></div>
+
+    <!-- Input Area -->
+    <div class="chat-input-area">
+      <div class="chat-input-wrapper">
+        <input
+          type="text"
+          id="messageInput"
+          placeholder="Type a message..."
+          onkeypress="handleKeyPress(event)"
+          maxlength="1000"
+        >
+        <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/chat.js"></script>
+</body>
+</html>

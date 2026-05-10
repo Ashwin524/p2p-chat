@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2P Chat - Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <div>
+        <h1 class="dashboard-title">💬 Your Rooms</h1>
+      </div>
+      <div class="dashboard-actions">
+        <button class="btn btn-primary" onclick="openNewRoomModal()">+ New Room</button>
+        <button class="btn btn-secondary" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div id="roomsList" class="rooms-grid">
+      <!-- Rooms will be loaded here -->
+      <div class="text-center" style="padding: 2rem; color: white;">
+        <div class="loading" style="margin: 0 auto 1rem;"></div>
+        Loading your rooms...
+      </div>
+    </div>
+  </div>
+
+  <!-- New Room Modal -->
+  <div id="newRoomModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeNewRoomModal()">×</button>
+      <h2 class="modal-title">Create New Room</h2>
+      
+      <form id="newRoomForm">
+        <div class="form-group">
+          <label for="roomLabel">Room Name</label>
+          <input
+            type="text"
+            id="roomLabel"
+            placeholder="e.g., Chat with Rahul"
+            required
+          >
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Create Room</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "p2p-chat",
+  "version": "1.0.0",
+  "description": "Personal P2P Chat Application with ephemeral messages",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": [
+    "chat",
+    "p2p",
+    "ephemeral",
+    "realtime"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.5.4",
+    "sqlite3": "^5.1.6",
+    "bcrypt": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.3.1",
+    "nanoid": "^4.0.2"
+  }
+}
